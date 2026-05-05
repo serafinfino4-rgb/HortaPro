@@ -1,0 +1,297 @@
+<!doctypehtml><html lang=pt-PT><meta charset=UTF-8><meta content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"name=viewport><title id=page-title>HortaPro | Business</title><script src=https://cdn.tailwindcss.com></script><link href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css rel=stylesheet><script src=https://cdn.jsdelivr.net/npm/sweetalert2@11></script><style id=custom-theme-styles>@import url(https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap);:root{--primary-color:#16a34a;--primary-hover:#15803d}body{font-family:'Plus Jakarta Sans',sans-serif;-webkit-tap-highlight-color:transparent}.view-hidden{display:none!important}.glass-nav{background:rgba(255,255,255,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}.admin-sidebar{transition:all .4s cubic-bezier(.4,0,.2,1)}@media (max-width:1024px){.admin-sidebar{position:fixed;inset:0;width:100%;transform:translateX(-100%);z-index:100}.sidebar-open{transform:translateX(0)}}.active-tab{background:var(--primary-color)!important;color:#fff!important;box-shadow:0 10px 15px -3px rgba(0,0,0,.1)}.product-card{border-radius:24px;transition:transform .2s}.product-card:active{transform:scale(.95)}.btn-primary{background-color:var(--primary-color);color:#fff;border-radius:16px;font-weight:700;transition:all .2s}.btn-primary:active{opacity:.8}.text-primary{color:var(--primary-color)}::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:#e2e8f0;border-radius:10px}</style><body class="overflow-x-hidden bg-[#F8FAFC] text-slate-900"><div class="lg:pb-0 min-h-screen pb-24"id=store-view><nav class="border-slate-100 border-b glass-nav lg:px-8 px-4 py-4 sticky top-0 z-40"><div class="flex items-center justify-between max-w-7xl mx-auto"><div class="flex items-center gap-3"><div class="flex items-center rounded-2xl justify-center h-10 w-10 text-white bg-green-600 lg:h-12 lg:w-12 shadow-lg"id=logo-icon-bg><i class="fas fa-leaf text-lg"id=logo-icon></i></div><span class="text-xl text-slate-800 font-extrabold tracking-tight"id=brand-name-ui></span></div><div class="flex items-center gap-2 lg:gap-4"><button class="flex items-center rounded-2xl justify-center h-10 w-10 hover:bg-slate-100 text-slate-400"onclick=checkAdminAccess()><i class="fas fa-user-shield"></i></button> <button class="flex items-center rounded-2xl justify-center h-10 w-10 text-white bg-slate-900 relative shadow-xl"onclick=toggleCart()><i class="fas fa-shopping-basket text-sm"></i> <span class="font-black text-[10px] -right-1 -top-1 absolute bg-red-500 px-1.5 py-0.5 ring-2 ring-white rounded-full"id=cart-count>0</span></button></div></div></nav><main class="px-4 lg:px-8 lg:py-12 max-w-7xl mx-auto py-6"><div class="lg:mb-12 mb-8"><h1 class="font-black text-slate-900 text-3xl leading-tight lg:text-5xl tracking-tighter"id=hero-title></h1><p class="font-medium lg:text-lg mt-3 text-slate-500 text-sm"id=hero-subtitle></div><div class="grid grid-cols-2 gap-3 lg:gap-8 lg:grid-cols-4 md:grid-cols-3"id=product-grid></div></main></div><div class="flex flex-col bg-white lg:flex-row min-h-screen view-hidden"id=admin-view><aside class="flex flex-col admin-sidebar bg-slate-900 text-white"id=sidebar><div class="flex items-center justify-between border-b p-6 border-white/5 lg:justify-center"><div class="flex items-center gap-2"><div class="bg-white/10 p-2 rounded-xl"><i class="fas text-primary fa-grid-2"></i></div><span class="uppercase font-bold text-sm tracking-tighter">HortaPro Manager</span></div><button class="lg:hidden text-2xl text-white/50"onclick=toggleSidebar()><i class="fas fa-times"></i></button></div><nav class="flex-grow p-4 space-y-2"><button class="flex items-center rounded-2xl font-bold p-4 text-sm transition-all w-full gap-4 active-tab"onclick='showTab("dash")'id=tab-btn-dash><i class="fas w-5 fa-chart-pie"></i> Dashboard</button> <button class="flex items-center rounded-2xl font-bold p-4 text-sm transition-all w-full gap-4 hover:bg-white/5 text-slate-400"onclick='showTab("inventory")'id=tab-btn-inventory><i class="fas w-5 fa-boxes-stacked"></i> Inventário</button> <button class="flex items-center rounded-2xl font-bold p-4 text-sm transition-all w-full gap-4 hover:bg-white/5 text-slate-400"onclick='showTab("config")'id=tab-btn-config><i class="fas w-5 fa-sliders"></i> Customizar Web</button></nav><div class=p-4><button class="flex items-center rounded-2xl font-bold p-4 text-sm transition-all w-full bg-red-500/10 gap-2 hover:bg-red-500 hover:text-white justify-center text-red-500"onclick=logoutAdmin()><i class="fas fa-power-off"></i> Sair do Sistema</button></div></aside><div class="flex flex-col bg-[#F8FAFC] flex-grow"><header class="flex items-center justify-between border-b bg-white border-slate-200 h-16 lg:h-20 lg:px-10 px-6"><button class="flex items-center justify-center h-10 w-10 bg-slate-100 lg:hidden rounded-xl text-slate-600"onclick=toggleSidebar()><i class="fas fa-bars"></i></button><div class="flex items-center gap-2"><span class="rounded-full animate-pulse bg-green-500 h-2 w-2"></span> <span class="font-black text-[10px] text-slate-400 uppercase tracking-widest">Sincronização Ativa</span></div></header><main class="flex-grow p-4 overflow-y-auto lg:p-10 max-h-[calc(100vh-80px)]"><div class=space-y-6 id=view-dash><div class="grid gap-4 grid-cols-1 lg:gap-6 md:grid-cols-3"><div class="bg-white border p-6 rounded-[32px] border-slate-100 shadow-sm"><i class="fas block mb-4 fa-tag text-primary"></i><p class="font-black text-[10px] text-slate-400 uppercase">Total Produtos<h3 class="font-black text-slate-900 text-4xl"id=stat-count>0</h3></div><div class="bg-white border p-6 rounded-[32px] border-slate-100 shadow-sm"><i class="fas block mb-4 fa-triangle-exclamation text-orange-500"></i><p class="font-black text-[10px] text-slate-400 uppercase">Atenção Stock<h3 class="font-black text-4xl text-orange-500"id=stat-low>0</h3></div><div class="bg-white border p-6 rounded-[32px] border-slate-100 shadow-sm"><i class="fas block mb-4 fa-wallet text-green-600"></i><p class="font-black text-[10px] text-slate-400 uppercase">Valor em Stock<h3 class="font-black text-slate-900 text-3xl"id=stat-value>0 MT</h3></div></div></div><div class="space-y-6 view-hidden"id=view-inventory><div class="flex items-center justify-between"><h2 class="font-black text-xl text-slate-800">Inventário</h2><button class="flex items-center gap-2 btn-primary px-5 py-3 text-xs"onclick=addProd()><i class="fas fa-plus"></i> Novo Item</button></div><div class="lg:hidden space-y-3"id=mobile-list></div><div class="bg-white border border-slate-200 hidden lg:block overflow-hidden rounded-[24px] shadow-sm"><table class="w-full text-left"><thead class="font-black text-[10px] text-slate-400 uppercase tracking-widest bg-slate-50 border-b"><tr><th class="py-5 px-8">Produto<th class="py-5 px-8 text-center">Preço (MT)<th class="py-5 px-8 text-center">Stock<th class="py-5 px-8 text-right">Acções<tbody class="divide-slate-100 divide-y"id=admin-table-body></table></div></div><div class="space-y-6 view-hidden"id=view-config><h2 class="font-black text-xl text-slate-800">Personalizar Website</h2><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pb-12"><div class="bg-white border p-6 rounded-[32px] border-slate-200 space-y-4"><label class="font-black text-[10px] text-slate-400 uppercase">Marca & Identidade</label> <input class="w-full rounded-2xl font-bold p-4 bg-slate-50 border-0"id=cfg-brand><div class="grid gap-4 grid-cols-2"><input class="w-full rounded-2xl h-14 cursor-pointer"id=cfg-color type=color> <select class="w-full rounded-2xl font-bold bg-slate-50 border-0 h-14 px-4 text-sm"id=cfg-icon><option value=fa-leaf>Ícone: Folha<option value=fa-shopping-cart>Ícone: Carrinho<option value=fa-store>Ícone: Loja<option value=fa-rocket>Ícone: Foguete</select></div></div><div class="bg-white border p-6 rounded-[32px] border-slate-200 space-y-4"><label class="font-black text-[10px] text-slate-400 uppercase">Conteúdo do Site</label> <input class="w-full rounded-2xl font-bold p-4 bg-slate-50 border-0"id=cfg-hero-t placeholder="Título Hero"> <input class="w-full rounded-2xl font-bold p-4 bg-slate-50 border-0"id=cfg-hero-s placeholder="Subtítulo Hero"></div><div class="bg-white border p-6 rounded-[32px] border-slate-200 space-y-4 lg:col-span-2"><label class="font-black text-[10px] text-slate-400 uppercase">Dados de Venda (WhatsApp)</label><div class="grid gap-4 grid-cols-1 lg:grid-cols-2"><input class="w-full rounded-2xl font-bold p-4 bg-slate-50 border-0"id=cfg-phone placeholder="Número WhatsApp"> <input class="w-full rounded-2xl font-bold p-4 bg-slate-50 border-0"id=cfg-delivery placeholder="Taxa de Entrega (MT)"type=number></div></div></div><div class="w-full p-4 bg-white border-t bottom-0 fixed left-0 lg:bg-transparent lg:border-0 lg:static z-50"><button class="w-full shadow-2xl btn-primary py-5 lg:py-6 text-sm tracking-widest uppercase"onclick=saveVisuals()>Atualizar Website Agora</button></div></div></main></div></div><div class="flex w-full shadow-2xl bg-white duration-500 fixed flex-col inset-y-0 lg:max-w-md right-0 transform transition-transform translate-x-full z-[100]"id=cart-sidebar><div class="flex items-center justify-between border-b p-6 bg-slate-50/50"><h2 class="font-black uppercase italic text-slate-900 text-xl">A Minha Cesta</h2><button class="h-10 w-10 hover:bg-red-50 rounded-full text-red-500"onclick=toggleCart()><i class="fas fa-times text-xl"></i></button></div><div class="space-y-4 custom-scroll flex-grow lg:p-6 overflow-y-auto p-4"id=cart-items></div><div class="bg-white p-6 space-y-4 border-t lg:pb-6 pb-10"><div class="flex justify-between items-end"><span class="uppercase text-slate-400 font-bold text-xs">Total:</span> <span class="font-black text-3xl text-primary"id=val-total>0,00 MT</span></div><button class="flex items-center justify-center w-full btn-primary gap-3 py-5 shadow-2xl"onclick=finish()><i class="text-xl fa-whatsapp fab"></i> ENVIAR PEDIDO</button></div></div><div class="hidden backdrop-blur-sm bg-slate-900/40 fixed inset-0 z-[90]"id=overlay onclick=toggleCart()></div><script>// CONFIGURAÇÕES PADRÃO
+        let db = [
+            { id: 1, name: "Couve Galega", price: 40, stock: 20, img: "https://images.unsplash.com/photo-1524179524541-1bb1ce411bb5?q=80&w=400" },
+            { id: 2, name: "Batata Doce (kg)", price: 80, stock: 15, img: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?q=80&w=400" }
+        ];
+        let design = {
+            brand: "HortaPro",
+            heroTitle: "Frescura Local na sua porta.",
+            heroSub: "Os melhores produtos de Moçambique selecionados para si.",
+            primaryColor: "#16a34a",
+            icon: "fa-leaf",
+            phone: "258840000000",
+            delivery: 100
+        };
+        let cart = [];
+
+        function init() {
+            loadAllData();
+            applyVisuals();
+            syncUI();
+            
+            // MECANISMO DE ESCUTA GLOBAL (Faz a mágica acontecer)
+            window.addEventListener('storage', (e) => {
+                if (e.key === 'store_design' || e.key === 'store_products') {
+                    loadAllData();
+                    applyVisuals();
+                    syncUI();
+                    console.log("Sistema atualizado via Admin.");
+                }
+            });
+
+            if(localStorage.getItem('admin_logged') === 'true') enterAdminUI();
+        }
+
+        function loadAllData() {
+            const savedDesign = localStorage.getItem('store_design');
+            if(savedDesign) design = JSON.parse(savedDesign);
+            const savedProducts = localStorage.getItem('store_products');
+            if(savedProducts) db = JSON.parse(savedProducts);
+        }
+
+        // --- SISTEMA DE LOGIN ---
+        async function checkAdminAccess() {
+            const { value: pass } = await Swal.fire({
+                title: 'Acesso Restrito',
+                input: 'password',
+                confirmButtonColor: design.primaryColor,
+                confirmButtonText: 'Entrar'
+            });
+            if (pass === "Fino12") {
+                localStorage.setItem('admin_logged', 'true');
+                enterAdminUI();
+            } else if(pass) {
+                Swal.fire('Erro', 'Senha incorreta!', 'error');
+            }
+        }
+
+        function enterAdminUI() {
+            document.getElementById('store-view').classList.add('view-hidden');
+            document.getElementById('admin-view').classList.remove('view-hidden');
+            fillAdminConfig();
+            syncUI();
+        }
+
+        function logoutAdmin() {
+            localStorage.removeItem('admin_logged');
+            location.reload();
+        }
+
+        // --- GESTÃO VISUAL ---
+        function fillAdminConfig() {
+            document.getElementById('cfg-brand').value = design.brand;
+            document.getElementById('cfg-hero-t').value = design.heroTitle;
+            document.getElementById('cfg-hero-s').value = design.heroSub;
+            document.getElementById('cfg-color').value = design.primaryColor;
+            document.getElementById('cfg-icon').value = design.icon;
+            document.getElementById('cfg-phone').value = design.phone;
+            document.getElementById('cfg-delivery').value = design.delivery;
+        }
+
+        function saveVisuals() {
+            design.brand = document.getElementById('cfg-brand').value;
+            design.heroTitle = document.getElementById('cfg-hero-t').value;
+            design.heroSub = document.getElementById('cfg-hero-s').value;
+            design.primaryColor = document.getElementById('cfg-color').value;
+            design.icon = document.getElementById('cfg-icon').value;
+            design.phone = document.getElementById('cfg-phone').value;
+            design.delivery = parseFloat(document.getElementById('cfg-delivery').value) || 0;
+
+            localStorage.setItem('store_design', JSON.stringify(design));
+            applyVisuals();
+            Swal.fire({ title: 'Sucesso!', text: 'Site atualizado para todos os clientes.', icon: 'success', confirmButtonColor: design.primaryColor });
+        }
+
+        function applyVisuals() {
+            document.documentElement.style.setProperty('--primary-color', design.primaryColor);
+            const style = document.getElementById('custom-theme-styles');
+            style.innerHTML = style.innerHTML.replace(/--primary-color: #[a-fA-F0-9]{6}/, `--primary-color: ${design.primaryColor}`);
+            
+            document.getElementById('brand-name-ui').innerHTML = design.brand.replace(/Pro$/, `<span class="text-primary">Pro</span>`);
+            document.getElementById('hero-title').innerText = design.heroTitle;
+            document.getElementById('hero-subtitle').innerText = design.heroSub;
+            document.getElementById('page-title').innerText = design.brand;
+            document.getElementById('logo-icon').className = `fas ${design.icon}`;
+            document.getElementById('logo-icon-bg').style.backgroundColor = design.primaryColor;
+        }
+
+        // --- LOGICA DE NEGOCIO ---
+        function syncUI() {
+            renderStore();
+            refreshAdmin();
+            updateCart();
+            localStorage.setItem('store_products', JSON.stringify(db));
+        }
+
+        function renderStore() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = db.map(p => `
+                <div class="product-card bg-white p-2 lg:p-4 border border-slate-100 shadow-sm flex flex-col group">
+                    <div class="overflow-hidden rounded-[20px] mb-3 h-32 lg:h-48 bg-slate-100">
+                        <img src="${p.img}" class="w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="px-1">
+                        <h3 class="font-bold text-slate-800 text-xs lg:text-base mb-1 truncate">${p.name}</h3>
+                        <div class="flex justify-between items-center mt-2 lg:mt-4">
+                            <span class="font-black text-sm lg:text-xl text-slate-900">${p.price.toFixed(0)} MT</span>
+                            <button onclick="addToCart(${p.id})" class="btn-primary w-8 h-8 lg:w-12 lg:h-12 flex items-center justify-center">
+                                <i class="fas fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(id) {
+            const p = db.find(x => x.id === id);
+            if(p.stock <= 0) return Swal.fire('Sem Stock', 'O item esgotou.', 'warning');
+            const item = cart.find(x => x.id === id);
+            if(item) item.qty++;
+            else cart.push({...p, qty: 1});
+            updateCart();
+            if(window.innerWidth < 1024) toggleCart();
+        }
+
+        function updateCart() {
+            const container = document.getElementById('cart-items');
+            let total = 0;
+            container.innerHTML = cart.map((i, idx) => {
+                total += i.price * i.qty;
+                return `<div class="flex items-center gap-4 bg-slate-50 p-4 rounded-3xl border border-slate-100">
+                    <img src="${i.img}" class="w-14 h-14 rounded-2xl object-cover">
+                    <div class="flex-grow">
+                        <h4 class="font-bold text-sm text-slate-800">${i.name}</h4>
+                        <div class="flex items-center gap-3 mt-1">
+                            <button onclick="changeQty(${idx},-1)" class="w-6 h-6 rounded-full bg-white border flex items-center justify-center text-xs text-slate-400"><i class="fas fa-minus"></i></button>
+                            <span class="font-black text-sm">${i.qty}</span>
+                            <button onclick="changeQty(${idx},1)" class="w-6 h-6 rounded-full bg-white border flex items-center justify-center text-xs text-slate-400"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                    <span class="font-black text-sm text-slate-900">${(i.price*i.qty).toFixed(0)} MT</span>
+                </div>`;
+            }).join('');
+            document.getElementById('val-total').innerText = (total > 0 ? total + design.delivery : 0).toFixed(0) + " MT";
+            document.getElementById('cart-count').innerText = cart.reduce((a,b)=>a+b.qty,0);
+        }
+
+        function changeQty(idx, d) {
+            cart[idx].qty += d;
+            if(cart[idx].qty <= 0) cart.splice(idx, 1);
+            updateCart();
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('translate-x-full');
+            document.getElementById('overlay').classList.toggle('hidden');
+        }
+
+        async function finish() {
+            if(cart.length === 0) return;
+            const { value: addr } = await Swal.fire({ 
+                title: 'Morada de Entrega', 
+                input: 'text', 
+                inputPlaceholder: 'Bairro, Rua, Casa nº...',
+                confirmButtonColor: design.primaryColor
+            });
+            if(addr) {
+                let msg = `*PEDIDO EM ${design.brand.toUpperCase()}*%0A*Entrega:* ${addr}%0A%0A`;
+                cart.forEach(i => msg += `• ${i.qty}x ${i.name} (${(i.qty*i.price)}MT)%0A`);
+                msg += `%0A*TOTAL:* ${document.getElementById('val-total').innerText}`;
+                window.open(`https://wa.me/${design.phone}?text=${msg}`);
+                cart = []; syncUI(); toggleCart();
+            }
+        }
+
+        // --- GESTÃO ADMIN ---
+        function showTab(tab) {
+            ['dash', 'inventory', 'config'].forEach(t => {
+                document.getElementById('view-'+t).classList.add('view-hidden');
+                document.getElementById('tab-btn-'+t).classList.remove('active-tab');
+            });
+            document.getElementById('view-'+tab).classList.remove('view-hidden');
+            document.getElementById('tab-btn-'+tab).classList.add('active-tab');
+            if(window.innerWidth < 1024) toggleSidebar();
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('sidebar-open');
+        }
+
+        function refreshAdmin() {
+            document.getElementById('stat-count').innerText = db.length;
+            document.getElementById('stat-low').innerText = db.filter(p => p.stock < 5).length;
+            const val = db.reduce((a, b) => a + (b.price * b.stock), 0);
+            document.getElementById('stat-value').innerText = val.toFixed(0) + " MT";
+
+            const body = document.getElementById('admin-table-body');
+            body.innerHTML = db.map(p => `
+                <tr>
+                    <td class="px-8 py-4 flex items-center gap-4 font-bold text-sm text-slate-700">
+                        <img src="${p.img}" class="w-10 h-10 rounded-xl object-cover"> ${p.name}
+                    </td>
+                    <td class="px-8 py-4 text-center"><input type="number" onchange="updProd(${p.id}, 'price', this.value)" value="${p.price}" class="w-24 p-2 bg-slate-50 rounded-xl text-center font-black"></td>
+                    <td class="px-8 py-4 text-center"><input type="number" onchange="updProd(${p.id}, 'stock', this.value)" value="${p.stock}" class="w-20 p-2 bg-slate-50 rounded-xl text-center font-black"></td>
+                    <td class="px-8 py-4 text-right">
+                        <button onclick="delProd(${p.id})" class="text-red-400 p-2"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+
+            const mList = document.getElementById('mobile-list');
+            mList.innerHTML = db.map(p => `
+                <div class="bg-white p-4 rounded-3xl border border-slate-100 flex items-center gap-4">
+                    <img src="${p.img}" class="w-12 h-12 rounded-xl object-cover">
+                    <div class="flex-grow">
+                        <h4 class="font-bold text-sm">${p.name}</h4>
+                        <span class="text-[10px] font-bold text-slate-400 uppercase">Preço: ${p.price}MT | Stock: ${p.stock}</span>
+                    </div>
+                    <button onclick="delProd(${p.id})" class="text-red-400 bg-red-50 w-10 h-10 rounded-xl"><i class="fas fa-trash"></i></button>
+                </div>
+            `).join('');
+        }
+
+        function updProd(id, f, v) {
+            db.find(x => x.id === id)[f] = parseFloat(v);
+            syncUI();
+        }
+
+        function delProd(id) {
+            Swal.fire({ title: 'Apagar?', icon: 'warning', showCancelButton: true, confirmButtonColor: '#ef4444' }).then(r => {
+                if(r.isConfirmed) { db = db.filter(p => p.id !== id); syncUI(); }
+            });
+        }
+
+        let tempImg = "";
+        function handleImage(input) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                tempImg = e.target.result;
+                document.getElementById('prev-box').innerHTML = `<img src="${tempImg}" class="w-full h-full object-cover rounded-3xl">`;
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+
+        async function addProd() {
+            tempImg = "";
+            const { value: f } = await Swal.fire({
+                title: 'Novo Produto',
+                confirmButtonColor: design.primaryColor,
+                html: `
+                    <div class="space-y-4 text-left p-2">
+                        <div class="h-40 bg-slate-50 border-2 border-dashed rounded-[32px] flex items-center justify-center overflow-hidden cursor-pointer" id="prev-box" onclick="document.getElementById('f-in').click()">
+                            <i class="fas fa-camera text-3xl text-slate-200"></i>
+                        </div>
+                        <input type="file" id="f-in" class="hidden" onchange="handleImage(this)" accept="image/*">
+                        <input id="n" class="swal2-input !m-0 !w-full" placeholder="Nome">
+                        <div class="grid grid-cols-2 gap-3">
+                            <input id="p" type="number" class="swal2-input !m-0 !w-full" placeholder="Preço MT">
+                            <input id="s" type="number" class="swal2-input !m-0 !w-full" placeholder="Stock">
+                        </div>
+                    </div>
+                `,
+                preConfirm: () => {
+                    const name = document.getElementById('n').value;
+                    const price = parseFloat(document.getElementById('p').value);
+                    const stock = parseInt(document.getElementById('s').value);
+                    if(!name || isNaN(price) || !tempImg) {
+                        Swal.showValidationMessage('Complete todos os dados');
+                        return false;
+                    }
+                    return { name, price, stock, img: tempImg };
+                }
+            });
+            if(f) { db.push({ id: Date.now(), ...f }); syncUI(); }
+        }
+
+        init();</script>
